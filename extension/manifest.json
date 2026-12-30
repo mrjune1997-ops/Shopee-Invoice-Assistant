@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Shopee 发票批量下载助手",
+  "version": "0.1.4",
+  "description": "在 Shopee 中国卖家中心批量下载电子税务发票，按店铺和月份归档，并导出核对清单。",
+  "minimum_chrome_version": "111",
+  "permissions": ["downloads", "storage", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Shopee 发票助手", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://seller.shopee.cn/portal/*"],
+      "js": ["document-url.js", "bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://seller.shopee.cn/portal/*"],
+      "js": ["document-url.js", "core.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
