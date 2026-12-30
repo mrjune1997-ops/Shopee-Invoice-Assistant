@@ -1,0 +1,91 @@
+name: 缺陷报告
+description: 扩展识别、下载、归档、翻页或界面出现问题时使用
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请阅读 [CONTRIBUTING.md](https://github.com/mrjune1997-ops/Shopee--/blob/main/CONTRIBUTING.md) 的脱敏要求：**不要粘贴真实店铺名称/ID、Cookie、发票 PDF/CSV、下载链接或个人路径**。安全漏洞请不要开公开 Issue，见 [SECURITY.md](https://github.com/mrjune1997-ops/Shopee--/blob/main/SECURITY.md)。
+  - type: input
+    id: version
+    attributes:
+      label: 扩展版本
+      description: 面板右上角显示的版本号
+      placeholder: "0.1.4"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本
+      description: 例如 Chrome 131 / Edge 131；如果是店铺专用浏览器或指纹浏览器请说明
+      placeholder: "Chrome 131，普通浏览器"
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Shopee 站点
+      options:
+        - 泰国
+        - 马来西亚
+        - 越南
+        - 菲律宾
+        - 新加坡
+        - 印尼
+        - 巴西 / 墨西哥
+        - 中国台湾
+        - 不确定 / 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: doc_type
+    attributes:
+      label: 涉及的单据类型
+      multiple: true
+      options:
+        - 发票（Master Invoice / Invoice / Tax Invoice）
+        - 收据（Official Receipt / 电子收据）
+        - 账单明细（Itemised Billing）
+        - 全部 / 不确定
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开发票页面开始描述；请使用 example.th / 100000001 这类占位店铺名和 ID
+      placeholder: |
+        1. 打开「我的收入 → 电子税务发票」，选择月份 2026-11，回到第 1 页
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      placeholder: 例如：应识别到 10 份文件，试下载 1 张后 PDF 能正常打开
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 面板提示、报错原文、识别数量等；地址请写成 https://seller.shopee.cn/api/...
+      placeholder: 面板显示识别到 0 份，日志显示……
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: 诊断 JSON / 补充材料（可选，需已脱敏）
+      description: 通过面板「导出诊断」获取；请先检查其中不含真实店铺名、ID 或个人路径
+      render: json
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 脱敏确认
+      options:
+        - label: 我已确认以上内容不含真实店铺名称/ID、Cookie、发票原文、带签名的下载链接或个人路径
+          required: true

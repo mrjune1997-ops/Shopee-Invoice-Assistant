@@ -1,0 +1,17 @@
+# 依赖与本地环境
+node_modules/
+
+# 本地测试产物（浏览器配置、下载文件、临时 profile、截图）
+output/
+.playwright-cli/
+
+# 历史备份与打包残留
+备份-*/
+backup-*/
+*.bak
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,41 @@
+name: 功能建议
+description: 新站点/新文案适配、使用体验改进或新功能提议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先描述真实需求场景，不要附真实店铺数据。涉及新站点或新页面文案时，可提供去掉店铺信息的模拟 HTML 结构或操作列文案列表。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 需求背景
+      description: 现在遇到什么问题，为什么现有功能不够用
+      placeholder: 例如：某站点发票页面新增了「Proforma Invoice」入口，当前识别不到
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案
+      description: 希望扩展怎么处理；可附文案示例或页面结构片段（请脱敏）
+  - type: input
+    id: site
+    attributes:
+      label: 涉及站点 / 单据类型
+      placeholder: 例如：马来西亚 / 账单明细；或「全部站点 / 界面优化」
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: 参与方式
+      options:
+        - label: 我愿意为此提交 Pull Request
+        - label: 我可以提供脱敏后的模拟页面或文案样例
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 脱敏确认
+      options:
+        - label: 我已确认内容不含真实店铺名称/ID、Cookie、发票原文、带签名的下载链接或个人路径
+          required: true

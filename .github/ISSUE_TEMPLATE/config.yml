@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全漏洞
+    url: https://github.com/mrjune1997-ops/Shopee--/security/advisories/new
+    about: 请勿为安全漏洞提交公开 Issue，按 SECURITY.md 私密报告
+  - name: 安装与使用说明
+    url: https://github.com/mrjune1997-ops/Shopee--/blob/main/docs/install.md
+    about: 安装步骤、首次试用、权限说明与常见问题
+  - name: 贡献指南
+    url: https://github.com/mrjune1997-ops/Shopee--/blob/main/CONTRIBUTING.md
+    about: 分支命名、提交格式、脱敏红线与验证要求
